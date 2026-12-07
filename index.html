@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Atlas | Luxury Marrakech Café & Bistro</title>
+  
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile-First App Viewport Frame -->
+  <div class="app-viewport">
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar-wrapper">
+      <div class="top-bar">
+        <div class="table-indicator" id="tableIndicator" onclick="toggleTableDropdown()" style="cursor: pointer; position: relative;">
+          <span class="table-pulse"></span>
+          <i class="fa-solid fa-utensils"></i>
+          <span id="tableText">Table 04</span>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 2px; opacity: 0.8;"></i>
+          
+          <!-- Table Dropdown Popover (rendered by app.js) -->
+          <div class="table-dropdown-menu" id="tableDropdownMenu"></div>
+        </div>
+
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+          <button class="lang-btn active" data-lang="en" onclick="switchLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang="ar" onclick="switchLanguage('ar')">عربي</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Brand Header -->
+    <section class="hero">
+      <div class="hero-ornament">
+        <span class="hero-ornament-line"></span>
+        <i class="fa-solid fa-moon"></i>
+        <span class="hero-ornament-line"></span>
+      </div>
+      <h1 class="brand-title" id="brandTitle">Café Atlas</h1>
+      <div class="brand-subtitle" id="brandSubtitle">Marrakech Luxury Café &amp; Bistro</div>
+      <p class="brand-description" id="brandDesc">Artisanal Moroccan Gastronomy &amp; Specialty Drinks</p>
+    </section>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search dishes, coffees, juices..."
+          autocomplete="off"
+        />
+        <button id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sticky Horizontal Category Pills -->
+    <div class="sticky-categories-wrapper">
+      <nav class="categories-scroll" id="categoriesScroll" aria-label="Menu categories">
+        <!-- Generated dynamically via JS -->
+      </nav>
+    </div>
+
+    <!-- Main Menu Content Area -->
+    <main class="menu-content" id="menuContent">
+      <!-- Populated dynamically via JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">Café Atlas Marrakech</div>
+      <div class="footer-address">Place des Épices, Médina • Marrakech, Maroc</div>
+      <div class="footer-note" id="footerNote">Prices include service and taxes (MAD)</div>
+
+      <div class="creator-credit">
+        <i class="fa-solid fa-code creator-credit-icon"></i>
+        <span>Developer : <strong>Achraf AKA Cypher444</strong></span>
+        <a class="creator-whatsapp" href="https://wa.me/212717168939" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> +212 717 168 939
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Creator Watermark (desktop) -->
+  <a class="creator-watermark" href="https://wa.me/212717168939" target="_blank" rel="noopener">
+    <span class="creator-watermark-mark">Achraf AKA Cypher444</span>
+    <span class="creator-watermark-sep"></span>
+    <span class="creator-watermark-phone">+212 717 168 939</span>
+  </a>
+
+  <!-- Item Detail Modal Backdrop -->
+  <div class="modal-backdrop" id="itemModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-sheet" id="modalSheet">
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" class="modal-img" src="" alt="Menu item" />
+      </div>
+      <div class="modal-body">
+        <div id="modalTags" class="modal-tags"></div>
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div class="modal-price-bar">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="availability-indicator" id="modalAvailability" style="font-size: 0.8125rem; font-weight: 600; color: #2A6642;">
+            <i class="fa-solid fa-check-circle"></i> <span id="modalAvailabilityText"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Menu Data & Application Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
